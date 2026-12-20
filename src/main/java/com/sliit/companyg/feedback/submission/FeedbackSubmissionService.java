@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
-// This method checks the answers, prevents multiple submissions using the same access code, and saves feedback anonymously.
+// This method checks the answers, prevents multiple submissions using the same access code and saves feedback anonymously.
 @Service
 public class FeedbackSubmissionService {
 
