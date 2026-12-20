@@ -6,9 +6,7 @@ import com.sliit.companyg.feedback.domain.QuestionAnalysis;
 
 import java.util.List;
 
-/**
- * Strategy interface for computing feedback statistics.
- */
+
 public interface AnalysisStrategy {
     QuestionAnalysis analyze(Question question, List<Answer> answers);
 }
