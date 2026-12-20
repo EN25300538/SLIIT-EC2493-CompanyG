@@ -18,11 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * Computes section-level and overall scores, response rate from enrolment,
- * top 3 strengths, top 3 areas for improvement, and free-text comment summaries
- * after enforcing the configurable minimum-response anonymity threshold.
- */
+
 @Service
 public class ScoreService {
 
@@ -47,14 +43,7 @@ public class ScoreService {
         this.commentAnalyzer = Objects.requireNonNull(commentAnalyzer, "commentAnalyzer must not be null");
     }
 
-    /**
-     * Analyses a feedback session using the configured minimum-response threshold
-     * from {@link AppConfig}.
-     *
-     * @param sessionId target feedback session ID
-     * @return immutable {@link SessionAnalysisSummary}
-     * @throws InsufficientResponsesException if response count is below threshold
-     */
+
     public SessionAnalysisSummary analyzeSession(Long sessionId) {
         if (sessionId == null || sessionId <= 0) {
             throw new IllegalArgumentException("sessionId must be positive");
