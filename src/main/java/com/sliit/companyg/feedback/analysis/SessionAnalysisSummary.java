@@ -9,9 +9,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * Immutable session-level analysis summary produced by {@link ScoreService}.
- */
+// Immutable session-level analysis summary
+
 public final class SessionAnalysisSummary {
 
     private final FeedbackSession session;
