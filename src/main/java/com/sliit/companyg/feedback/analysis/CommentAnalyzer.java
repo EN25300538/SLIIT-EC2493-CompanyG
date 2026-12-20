@@ -38,17 +38,13 @@ public class CommentAnalyzer {
     private final Set<String> positiveWords;
     private final Set<String> negativeWords;
 
-    /**
-     * Spring-managed constructor loading word lists from {@code sentiment-words.txt}.
-     */
+
     @Autowired
     public CommentAnalyzer() {
         this(DEFAULT_WORD_LIST);
     }
 
-    /**
-     * Loads positive and negative word lists from a classpath resource.
-     */
+ 
     public CommentAnalyzer(String classpathResource) {
         Set<String> pos = new HashSet<>();
         Set<String> neg = new HashSet<>();
@@ -57,17 +53,13 @@ public class CommentAnalyzer {
         this.negativeWords = Set.copyOf(neg);
     }
 
-    /**
-     * Constructs an analyzer with explicit positive and negative word sets (for unit testing).
-     */
+
     public CommentAnalyzer(Set<String> positiveWords, Set<String> negativeWords) {
         this.positiveWords = positiveWords == null ? Set.of() : Set.copyOf(normalizeSet(positiveWords));
         this.negativeWords = negativeWords == null ? Set.of() : Set.copyOf(normalizeSet(negativeWords));
     }
 
-    /**
-     * Analyses anonymous comments, returning keyword frequencies and sentiment tags.
-     */
+
     public CommentSummary analyze(List<String> comments) {
         if (comments == null || comments.isEmpty()) {
             return new CommentSummary(0, 0, 0, 0, Map.of(), List.of());
