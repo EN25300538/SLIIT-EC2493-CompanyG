@@ -6,15 +6,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * Immutable summary of anonymous free-text comments, keyword frequencies,
- * and positive/negative/neutral sentiment counts.
- */
+
 public final class CommentSummary {
 
-    /**
-     * Immutable sentiment-tagged anonymous comment.
-     */
     public static final class TaggedComment {
         private final String text;
         private final SentimentTag sentiment;
